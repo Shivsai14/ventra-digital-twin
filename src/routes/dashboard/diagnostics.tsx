@@ -13,9 +13,9 @@ import { useSimulation } from "@/context/SimulationContext";
 import { useAnimatedNumber } from "@/utils/useAnimatedNumber";
 import type { SensorKey, SensorStatus, Severity, TwinRegion, TwinStatus } from "@/types/simulation";
 
-const TITLE = "Diagnostics — VENTRA Ventilator Digital Twin";
+const TITLE = "VENTRA — Ventilator Digital Twin";
 const DESCRIPTION =
-  "Aerospace-grade engineering diagnostics workstation presenting system health, subsystem diagnostics, fault classification, recommendations, and session fault history.";
+  "Engineering diagnostics workstation presenting system health, subsystem diagnostics, fault classification, recommendations, and session fault history.";
 
 const SEVERITY_LEVELS: Severity[] = ["LOW", "MODERATE", "HIGH", "CRITICAL"];
 
@@ -78,7 +78,7 @@ const SUBSYSTEMS: SubsystemSpec[] = [
   },
 ];
 
-export const Route = createFileRoute("/diagnostics")({
+export const Route = createFileRoute("/dashboard/diagnostics")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -113,7 +113,7 @@ function DiagnosticsScreen() {
 
   const handleInspectIn3D = (region: TwinRegion) => {
     setInspectedRegion(region);
-    void navigate({ to: "/" });
+    void navigate({ to: "/dashboard" });
   };
 
   return (

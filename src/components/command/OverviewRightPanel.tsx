@@ -80,7 +80,7 @@ export function OverviewRightPanel({
           Live Analytics
         </h2>
         <Link
-          to="/telemetry"
+          to="/dashboard/telemetry"
           className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.14em] text-slate-400 uppercase transition-colors hover:text-cyan-300"
         >
           FULL TELEMETRY
@@ -289,7 +289,7 @@ export function OverviewRightPanel({
                 Recommended Action
               </span>
               <Link
-                to="/diagnostics"
+                to="/dashboard/diagnostics"
                 className="font-mono text-[9px] tracking-[0.14em] text-cyan-400 uppercase hover:text-cyan-300"
               >
                 DIAGNOSTICS →

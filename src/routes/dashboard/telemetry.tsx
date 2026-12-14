@@ -15,7 +15,7 @@ import { useSimulation } from "@/context/SimulationContext";
 import { useAnimatedNumber } from "@/utils/useAnimatedNumber";
 import type { SensorData, SensorStatus, TrendPoint } from "@/types/simulation";
 
-const TITLE = "Telemetry — VENTRA Ventilator Digital Twin";
+const TITLE = "VENTRA — Ventilator Digital Twin";
 const DESCRIPTION =
   "Full-screen multisensor engineering telemetry workstation displaying live simulated trends, statistics, and signal processing across all 6 ventilator sensors.";
 
@@ -31,7 +31,7 @@ const AXIS_TICK = {
   fill: "#6f89a8",
 };
 
-export const Route = createFileRoute("/telemetry")({
+export const Route = createFileRoute("/dashboard/telemetry")({
   head: () => ({
     meta: [
       { title: TITLE },

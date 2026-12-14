@@ -3,9 +3,9 @@ import { useSimulation } from "@/context/SimulationContext";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { to: "/", label: "OVERVIEW" },
-  { to: "/telemetry", label: "TELEMETRY" },
-  { to: "/diagnostics", label: "DIAGNOSTICS" },
+  { to: "/dashboard", label: "OVERVIEW" },
+  { to: "/dashboard/telemetry", label: "TELEMETRY" },
+  { to: "/dashboard/diagnostics", label: "DIAGNOSTICS" },
 ] as const;
 
 export function CommandTopBar() {
@@ -82,7 +82,9 @@ export function CommandTopBar() {
       >
         {NAV_ITEMS.map((item) => {
           const active =
-            item.to === "/" ? pathname === "/" || pathname === "" : pathname.startsWith(item.to);
+            item.to === "/dashboard"
+              ? pathname === "/dashboard" || pathname === "/dashboard/"
+              : pathname.startsWith(item.to);
 
           return (
             <Link

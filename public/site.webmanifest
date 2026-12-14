@@ -1,0 +1,26 @@
+{
+  "name": "VENTRA — VENTILATOR DIGITAL TWIN COMMAND CENTRE",
+  "short_name": "VENTRA",
+  "description": "Software-based ventilator digital twin platform for parameter simulation, multisensor monitoring, interactive 3D visualization, and fault diagnostics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040914",
+  "theme_color": "#040914",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
