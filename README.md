@@ -1,39 +1,85 @@
-# VENTRA — Ventilator Digital Twin Command Centre
+# VENTRA – Ventilator Digital Twin
 
-VENTRA is a software-based ventilator digital twin developed to simulate ventilator operating conditions, monitor multiple sensor parameters, visualize system behaviour through an interactive 3D ventilator model, and demonstrate fault detection and engineering diagnostics.
+VENTRA is a software-based ventilator digital twin developed to simulate ventilator operating conditions and monitor different parameters through an interactive dashboard.
 
-> **Disclaimer:** VENTRA is a software-only engineering simulation platform using synthetic sensor data. It is not connected to physical medical hardware and is not clinically validated.
+The project combines a 3D ventilator model with simulated sensor data, live graphs, system health monitoring, and fault detection. It is designed as an engineering demonstration of how a digital twin can be used to visualize and understand system behaviour.
 
-## Application Views
+**Note:** This is a software-only simulation that uses synthetic sensor data. It is not connected to physical medical equipment and is not intended for clinical use.
 
-- **`/` — Project Cover Page**: Overview of the VENTRA digital twin concept, interactive 3D ventilator preview, core capabilities, and simulation workflow.
-- **`/dashboard` — Command Centre Overview**: Three-panel workspace pairing live multisensor telemetry and system health on the left, the interactive 3D ventilator digital twin (`public/models/ventilator_model.glb`) in the centre, and live pressure/flow analytics on the right.
-- **`/dashboard/telemetry` — Multisensor Telemetry Array**: Full-screen telemetry workstation showing live waveforms, min/avg/max statistics, moving-average airway pressure signal processing, and normalized channel calibration across all six simulated sensors.
-- **`/dashboard/diagnostics` — Engineering Diagnostics**: Composite system health gauge, nearest-centroid fault classification, four-stage severity scale, component-wise subsystem diagnostics with 3D inspection jumps, fault probability distribution, multisensor radar signature, and session event history.
+## Technologies Used
 
-## Simulated Channels & Scenarios
-
-- **Sensor Channels**: Airway Pressure (`PRS-01`), Flow Rate (`FLW-02`), Internal Temperature (`TMP-03`), Oxygen Concentration (`O₂-04`), Motor Current (`MTR-05`), and Blower Vibration (`VIB-06`).
-- **Operating Scenarios**: Normal Operation, Air Leakage, Blocked Tubing, Overheating, Bearing Wear, and Multiple Faults, controlled via manual selection or automated cycling in the bottom control bar.
-
-## Tech Stack
-
-- React 19 + TypeScript
-- TanStack Start / TanStack Router (file-based routing)
-- Three.js (`GLTFLoader`, `OrbitControls`, `RoomEnvironment`)
+- React 19
+- TypeScript
+- TanStack Start and TanStack Router
+- Three.js
 - Recharts
-- Tailwind CSS v4
+- Tailwind CSS
+- Blender (3D model creation)
 
-## Local Development
+## Features
+
+- Interactive 3D ventilator model.
+- Live monitoring of six simulated sensor channels.
+- Pressure and flow waveform visualization.
+- Different operating scenarios, including normal operation and simulated faults.
+- System health monitoring and fault classification.
+- Engineering diagnostics with subsystem-level information.
+- Manual scenario selection and automatic scenario cycling.
+
+## The Process
+
+I started by planning the dashboard and deciding how the different parts of the digital twin would work together.
+
+The interface was developed using React and TypeScript. A ventilator model was created in Blender and exported as a GLB file for use in the application through Three.js.
+
+I then worked on the simulation logic to generate sensor values and represent different operating conditions. These values are displayed through telemetry panels and graphs. Separate dashboard views were also developed for system monitoring and engineering diagnostics.
+
+## What I Learned
+
+Working on VENTRA helped me understand how a digital twin can combine 3D visualization, simulated data, and software-based monitoring.
+
+I also gained practical experience with React, TypeScript, Three.js, and Blender. One of the main things I learned was how to connect a 3D model with a dashboard and present simulation data in a way that is easy to understand.
+
+## How Can It Be Improved?
+
+- Connect the system to real sensor data.
+- Improve the simulation using more detailed operating models.
+- Test and validate fault detection with real-world data.
+- Add more operating scenarios and diagnostic features.
+- Improve the interaction between the 3D model and system monitoring.
+
+## Running the Project
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Shivsai14/ventra-digital-twin.git
+cd ventra-digital-twin
+```
+
+Install the dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Build for production:
+To create a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
+
+## Live Demo
+
+<img width="1916" height="919" alt="image" src="https://github.com/user-attachments/assets/d6baeaa5-16e1-42ba-87ee-4e8f7d875c7e" />
+<img width="1911" height="920" alt="image" src="https://github.com/user-attachments/assets/ae8bb46a-3622-401b-a3ae-aad6165143ae" />
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/e8808170-25c8-4337-9427-bd5446525ad4" />
+
+
